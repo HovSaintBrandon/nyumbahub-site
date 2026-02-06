@@ -1,0 +1,878 @@
+DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NyumbaHub — Modern Property Management Ecosystem</title>
+    <meta name="description" content="Elevating Urban Living through Seamless Connectivity." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/lucide.min.css" />
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar-inner">
+            <a href="#" class="logo" onclick="showPage('landing');return false">
+                <div class="logo-icon">N</div>
+                <span>NyumbaHub</span>
+            </a>
+            <div class="nav-links">
+                <a href="#ecosystem" onclick="showPage('landing')">Ecosystem</a>
+                <a href="#highlights" onclick="showPage('landing')">Highlights</a>
+                <a href="#" onclick="showPage('landing');return false">Home</a>
+                <div style="position:relative">
+                    <button class="btn-primary" id="dashBtn" onclick="toggleDashMenu()">
+                        Dashboard ▾
+                    </button>
+                    <div id="dashMenu" class="hidden"
+                        style="position:absolute;right:0;top:calc(100% + 8px);background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);min-width:200px;z-index:10;overflow:hidden">
+                        <button onclick="openDashboard('super-admin')"
+                            style="display:block;width:100%;text-align:left;padding:12px 16px;font-size:.875rem;background:none;transition:background .15s;border-bottom:1px solid var(--border)">👑
+                            Super Admin</button>
+                        <button onclick="openDashboard('admin')"
+                            style="display:block;width:100%;text-align:left;padding:12px 16px;font-size:.875rem;background:none;transition:background .15s;border-bottom:1px solid var(--border)">🏢
+                            House Owner</button>
+                        <button onclick="openDashboard('caretaker')"
+                            style="display:block;width:100%;text-align:left;padding:12px 16px;font-size:.875rem;background:none;transition:background .15s;border-bottom:1px solid var(--border)">🛠️
+                            Caretaker</button>
+                        <button onclick="openDashboard('tenant')"
+                            style="display:block;width:100%;text-align:left;padding:12px 16px;font-size:.875rem;background:none;transition:background .15s">🏠
+                            Tenant</button>
+                    </div>
+                </div>
+            </div>
+            <button class="hamburger" onclick="toggleMobile()">
+                <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#ecosystem" onclick="showPage('landing');closeMobile()">Ecosystem</a>
+            <a href="#highlights" onclick="showPage('landing');closeMobile()">Highlights</a>
+            <a href="#" onclick="showPage('landing');closeMobile();return false">Home</a>
+            <button onclick="openDashboard('super-admin');closeMobile()">👑 Super Admin Dashboard</button>
+            <button onclick="openDashboard('admin');closeMobile()">🏢 House Owner Dashboard</button>
+            <button onclick="openDashboard('caretaker');closeMobile()">🛠️ Caretaker Dashboard</button>
+            <button onclick="openDashboard('tenant');closeMobile()">🏠 Tenant Dashboard</button>
+        </div>
+    </nav>
+    <!-- ========== LANDING PAGE ========== -->
+    <div class="page active" id="page-landing">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-blob-1"></div>
+            <div class="hero-blob-2"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <p class="hero-badge animate-fade-up">Management at your Fingertips</p>
+                    <h1 class="animate-fade-up delay-1">Revolutionizing <span>Property Management</span>.</h1>
+                    <p class="subtitle animate-fade-up delay-2">A unified ecosystem for Super Admins, House Owners,
+                        Caretakers, and Tenants — elevating urban living through seamless connectivity.</p>
+                    <div class="hero-buttons animate-fade-up delay-3">
+                        <a href="#ecosystem" class="btn-primary">Explore Ecosystem →</a>
+                        <a href="#highlights" class="btn-secondary">Learn More</a>
+                    </div>
+                </div>
+                <div class="hero-mockup animate-fade-up delay-4">
+                    <div class="glass-card animate-float">
+                        <div class="mockup-placeholder">
+                            <div class="mock-header">
+                                <div class="mock-dot" style="background:var(--primary)"></div>
+                                <div class="mock-dot" style="background:var(--primary-light)"></div>
+                                <div class="mock-dot" style="background:var(--border)"></div>
+                                <div class="mock-bar"></div>
+                            </div>
+                            <div class="mockup-grid">
+                                <div class="mockup-card">
+                                    <div class="mc-circle"></div>
+                                    <div class="mc-line"></div>
+                                    <div class="mc-line short"></div>
+                                </div>
+                                <div class="mockup-card">
+                                    <div class="mc-circle" style="background:var(--success)"></div>
+                                    <div class="mc-line"></div>
+                                    <div class="mc-line short"></div>
+                                </div>
+                                <div class="mockup-card">
+                                    <div class="mc-circle" style="background:var(--warning)"></div>
+                                    <div class="mc-line"></div>
+                                    <div class="mc-line short"></div>
+                                </div>
+                            </div>
+                            <p style="font-size:.875rem;font-weight:600">NyumbaHub Dashboard Preview</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- ECOSYSTEM -->
+        <section class="ecosystem" id="ecosystem">
+            <div class="container">
+                <div class="section-header">
+                    <p class="badge">The Ecosystem</p>
+                    <h2>Role-Based Features</h2>
+                    <p>Every user sees only what they need, ensuring security and a focused experience.</p>
+                </div>
+                <div class="persona-tabs">
+                    <button class="persona-tab active" onclick="switchPersona(0,this)"><span>👑</span><span
+                            class="tab-label">Super Admin</span></button>
+                    <button class="persona-tab" onclick="switchPersona(1,this)"><span>🏢</span><span
+                            class="tab-label">House Owner</span></button>
+                    <button class="persona-tab" onclick="switchPersona(2,this)"><span>🛠️</span><span
+                            class="tab-label">Caretaker</span></button>
+                    <button class="persona-tab" onclick="switchPersona(3,this)"><span>🏠</span><span
+                            class="tab-label">Tenant</span></button>
+                </div>
+                <div class="persona-content">
+                    <!-- Super Admin -->
+                    <div class="persona-card active" id="persona-0">
+                        <div class="persona-card-inner">
+                            <div class="persona-card-header">
+                                <div class="persona-icon-box">👑</div>
+                                <div>
+                                    <h3>Super Admin</h3>
+                                    <p class="persona-sub">The Architect — Global control for platform oversight.</p>
+                                </div>
+                            </div>
+                            <div class="features-grid">
+                                <div class="feature-item">
+                                    <div class="feature-icon">👥</div>
+                                    <div>
+                                        <h4>Admin Management</h4>
+                                        <p>Effortlessly create and manage House Owner (Admin) accounts.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">📊</div>
+                                    <div>
+                                        <h4>Platform Analytics</h4>
+                                        <p>Real-time view of the total number of property administrators.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">🛡️</div>
+                                    <div>
+                                        <h4>Global Oversight</h4>
+                                        <p>Ensuring the integrity of the entire NyumbaHub ecosystem.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Admin / House Owner -->
+                    <div class="persona-card" id="persona-1">
+                        <div class="persona-card-inner">
+                            <div class="persona-card-header">
+                                <div class="persona-icon-box">🏢</div>
+                                <div>
+                                    <h3>Admin / House Owner</h3>
+                                    <p class="persona-sub">The Strategist — Complete control over assets and
+                                        stakeholders.</p>
+                                </div>
+                            </div>
+                            <div class="features-grid">
+                                <div class="feature-item">
+                                    <div class="feature-icon">📦</div>
+                                    <div>
+                                        <h4>Asset Inventory</h4>
+                                        <p>View and manage the entire portfolio of houses.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">➕</div>
+                                    <div>
+                                        <h4>Inventory Expansion</h4>
+                                        <p>Rapidly register and categorise new properties (e.g., 2BHK, Studio).</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">👤</div>
+                                    <div>
+                                        <h4>Resident Onboarding</h4>
+                                        <p>Seamlessly assign tenants to vacant units.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">🔧</div>
+                                    <div>
+                                        <h4>Workforce Management</h4>
+                                        <p>Onboard and supervise maintenance staff (Caretakers).</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">💰</div>
+                                    <div>
+                                        <h4>Financial Command</h4>
+                                        <p>Monitor total collections, pending bills, and overall revenue.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">📢</div>
+                                    <div>
+                                        <h4>Mass Communication</h4>
+                                        <p>Broadcast urgent announcements to the resident community.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">🚪</div>
+                                    <div>
+                                        <h4>Vacation Control</h4>
+                                        <p>Review and approve "Move Out" requests with ease.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Caretaker -->
+                    <div class="persona-card" id="persona-2">
+                        <div class="persona-card-inner">
+                            <div class="persona-card-header">
+                                <div class="persona-icon-box">🛠️</div>
+                                <div>
+                                    <h3>Caretaker</h3>
+                                    <p class="persona-sub">The Enabler — Operational excellence on the ground.</p>
+                                </div>
+                            </div>
+                            <div class="features-grid">
+                                <div class="feature-item">
+                                    <div class="feature-icon">⚠️</div>
+                                    <div>
+                                        <h4>Maintenance Hub</h4>
+                                        <p>Live feed of assigned complaints and technical issues.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">✅</div>
+                                    <div>
+                                        <h4>Issue Resolution</h4>
+                                        <p>Track and update the status of repairs in real-time.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">🧾</div>
+                                    <div>
+                                        <h4>Utility Processing</h4>
+                                        <p>Generate and manage utility bills for residents.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">🔔</div>
+                                    <div>
+                                        <h4>Community Portal</h4>
+                                        <p>Post local announcements and maintenance updates.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Tenant -->
+                    <div class="persona-card" id="persona-3">
+                        <div class="persona-card-inner">
+                            <div class="persona-card-header">
+                                <div class="persona-icon-box">🏠</div>
+                                <div>
+                                    <h3>Tenant</h3>
+                                    <p class="persona-sub">The Resident — The ultimate urban living experience.</p>
+                                </div>
+                            </div>
+                            <div class="features-grid">
+                                <div class="feature-item">
+                                    <div class="feature-icon">👁️</div>
+                                    <div>
+                                        <h4>Digital Residency</h4>
+                                        <p>Always-accessible view of lease details, unit type, and rent.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">💵</div>
+                                    <div>
+                                        <h4>Financial Transparency</h4>
+                                        <p>Detailed breakdown of bills, total due, and payment history.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">🔧</div>
+                                    <div>
+                                        <h4>One-Tap Maintenance</h4>
+                                        <p>Report issues directly from the app with status tracking.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">📰</div>
+                                    <div>
+                                        <h4>Stay Informed</h4>
+                                        <p>Real-time news feed for building announcements.</p>
+                                    </div>
+                                </div>
+                                <div class="feature-item">
+                                    <div class="feature-icon">📋</div>
+                                    <div>
+                                        <h4>Smooth Transitions</h4>
+                                        <p>Submit move-out requests digitally without paperwork.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- HIGHLIGHTS -->
+        <section class="highlights" id="highlights">
+            <div class="container">
+                <div class="section-header">
+                    <p class="badge">Why NyumbaHub?</p>
+                    <h2>Key Highlights</h2>
+                </div>
+                <div class="highlights-grid">
+                    <div class="highlight-card animate-fade-up">
+                        <div class="highlight-icon">🔒</div>
+                        <h3>Role Scoping</h3>
+                        <p>Every user sees only what they need, ensuring security and focus.</p>
+                    </div>
+                    <div class="highlight-card animate-fade-up delay-1">
+                        <div class="highlight-icon">⚡</div>
+                        <h3>Real-Time Sync</h3>
+                        <p>Instant updates across all roles for bills, complaints, and news — no delays.</p>
+                    </div>
+                    <div class="highlight-card animate-fade-up delay-2">
+                        <div class="highlight-icon">💎</div>
+                        <h3>Premium UI</h3>
+                        <p>Designed with a high-end look that feels like a boutique property experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- ========== SUPER ADMIN DASHBOARD ========== -->
+    <div class="page" id="page-super-admin">
+        <section class="dashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>👑 Super Admin Dashboard</h2>
+                        <p style="color:var(--muted);font-size:.875rem">Platform-wide oversight and control</p>
+                    </div>
+                    <span class="role-badge">Super Admin</span>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Admins</div>
+                        <div class="stat-value primary">24</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Properties</div>
+                        <div class="stat-value">186</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Active Tenants</div>
+                        <div class="stat-value success">1,247</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Platform Health</div>
+                        <div class="stat-value success">98.7%</div>
+                    </div>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">👥</span> Admin Accounts</h3>
+                    <div style="margin-bottom:12px"><button class="btn-sm primary" onclick="openModal('addAdmin')">+ Add
+                            New Admin</button></div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Properties</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>James Ochieng</td>
+                                <td>james@property.co</td>
+                                <td>12</td>
+                                <td><span class="status-badge active"><span class="status-dot"></span>Active</span></td>
+                                <td><button class="btn-sm outline">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Grace Wanjiku</td>
+                                <td>grace@homes.ke</td>
+                                <td>8</td>
+                                <td><span class="status-badge active"><span class="status-dot"></span>Active</span></td>
+                                <td><button class="btn-sm outline">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Peter Mwangi</td>
+                                <td>peter@estates.co</td>
+                                <td>15</td>
+                                <td><span class="status-badge active"><span class="status-dot"></span>Active</span></td>
+                                <td><button class="btn-sm outline">Edit</button></td>
+                            </tr>
+                            <tr>
+                                <td>Amina Hassan</td>
+                                <td>amina@realty.ke</td>
+                                <td>5</td>
+                                <td><span class="status-badge pending"><span class="status-dot"></span>Pending</span>
+                                </td>
+                                <td><button class="btn-sm outline">Edit</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- ========== ADMIN / HOUSE OWNER DASHBOARD ========== -->
+    <div class="page" id="page-admin">
+        <section class="dashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>🏢 House Owner Dashboard</h2>
+                        <p style="color:var(--muted);font-size:.875rem">Manage your properties and residents</p>
+                    </div>
+                    <span class="role-badge">House Owner</span>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Houses</div>
+                        <div class="stat-value primary">12</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Occupied Units</div>
+                        <div class="stat-value success">38</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Vacant Units</div>
+                        <div class="stat-value warning">7</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Revenue (Monthly)</div>
+                        <div class="stat-value">KES 2.4M</div>
+                    </div>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">🏠</span> Properties</h3>
+                    <div style="margin-bottom:12px"><button class="btn-sm primary" onclick="openModal('addProperty')">+
+                            Add Property</button></div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Property</th>
+                                <th>Type</th>
+                                <th>Units</th>
+                                <th>Occupied</th>
+                                <th>Caretaker</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sunset Apartments</td>
+                                <td>Residential</td>
+                                <td>24</td>
+                                <td>22</td>
+                                <td>John Kamau</td>
+                            </tr>
+                            <tr>
+                                <td>Green Valley Estate</td>
+                                <td>Residential</td>
+                                <td>16</td>
+                                <td>14</td>
+                                <td>Mary Njeri</td>
+                            </tr>
+                            <tr>
+                                <td>Central Studios</td>
+                                <td>Studio</td>
+                                <td>30</td>
+                                <td>28</td>
+                                <td>David Otieno</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">👤</span> Tenants</h3>
+                    <div style="margin-bottom:12px"><button class="btn-sm primary" onclick="openModal('addTenant')">+
+                            Assign Tenant</button></div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Unit</th>
+                                <th>Rent</th>
+                                <th>Status</th>
+                                <th>Move-out</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sarah Akinyi</td>
+                                <td>A-101 (2BHK)</td>
+                                <td>KES 35,000</td>
+                                <td><span class="status-badge paid"><span class="status-dot"></span>Paid</span></td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>Michael Ouma</td>
+                                <td>B-204 (Studio)</td>
+                                <td>KES 18,000</td>
+                                <td><span class="status-badge pending"><span class="status-dot"></span>Pending</span>
+                                </td>
+                                <td>—</td>
+                            </tr>
+                            <tr>
+                                <td>Faith Chebet</td>
+                                <td>A-305 (1BHK)</td>
+                                <td>KES 25,000</td>
+                                <td><span class="status-badge paid"><span class="status-dot"></span>Paid</span></td>
+                                <td><button class="btn-sm outline">Review Request</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">💰</span> Financial Overview</h3>
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Collected</div>
+                            <div class="stat-value success">KES 1.8M</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Pending Bills</div>
+                            <div class="stat-value warning">KES 420K</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Overdue</div>
+                            <div class="stat-value" style="color:#F44336">KES 180K</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">📢</span> Announcements</h3>
+                    <div style="margin-bottom:12px"><button class="btn-sm primary"
+                            onclick="openModal('addAnnouncement')">+ New Announcement</button></div>
+                    <div class="announcement-list">
+                        <div class="announcement">
+                            <h4>Water Supply Interruption</h4>
+                            <p>Water supply will be interrupted on 15th Feb from 8AM to 2PM for maintenance.</p>
+                            <div class="ann-meta"><span>📅 Feb 12, 2026</span><span>👤 Admin</span></div>
+                        </div>
+                        <div class="announcement">
+                            <h4>New Parking Rules</h4>
+                            <p>All vehicles must display parking permits starting March 1st.</p>
+                            <div class="ann-meta"><span>📅 Feb 10, 2026</span><span>👤 Admin</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- ========== CARETAKER DASHBOARD ========== -->
+    <div class="page" id="page-caretaker">
+        <section class="dashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>🛠️ Caretaker Dashboard</h2>
+                        <p style="color:var(--muted);font-size:.875rem">Maintenance and operations management</p>
+                    </div>
+                    <span class="role-badge">Caretaker</span>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Open Issues</div>
+                        <div class="stat-value warning">7</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">In Progress</div>
+                        <div class="stat-value primary">3</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Resolved (Month)</div>
+                        <div class="stat-value success">18</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Pending Bills</div>
+                        <div class="stat-value">12</div>
+                    </div>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">⚠️</span> Maintenance Requests</h3>
+                    <div class="complaint-cards">
+                        <div class="complaint-card">
+                            <h4>Leaking Tap</h4>
+                            <p>Kitchen sink tap is leaking continuously.</p>
+                            <div class="cc-footer"><span class="cc-unit">Unit A-101</span><span
+                                    class="status-badge open"><span class="status-dot"></span>Open</span></div><button
+                                class="btn-sm primary mt-2" onclick="updateStatus(this,'In Progress')">Mark In
+                                Progress</button>
+                        </div>
+                        <div class="complaint-card">
+                            <h4>Broken Window Lock</h4>
+                            <p>Bedroom window lock is broken and won't close.</p>
+                            <div class="cc-footer"><span class="cc-unit">Unit B-204</span><span
+                                    class="status-badge in-progress"><span class="status-dot"></span>In Progress</span>
+                            </div><button class="btn-sm primary mt-2" onclick="updateStatus(this,'Resolved')">Mark
+                                Resolved</button>
+                        </div>
+                        <div class="complaint-card">
+                            <h4>Power Outage</h4>
+                            <p>Frequent power trips in the evening hours.</p>
+                            <div class="cc-footer"><span class="cc-unit">Unit C-302</span><span
+                                    class="status-badge open"><span class="status-dot"></span>Open</span></div><button
+                                class="btn-sm primary mt-2" onclick="updateStatus(this,'In Progress')">Mark In
+                                Progress</button>
+                        </div>
+                        <div class="complaint-card">
+                            <h4>Clogged Drain</h4>
+                            <p>Bathroom drain is clogged and water is not draining.</p>
+                            <div class="cc-footer"><span class="cc-unit">Unit A-205</span><span
+                                    class="status-badge in-progress"><span class="status-dot"></span>In Progress</span>
+                            </div><button class="btn-sm primary mt-2" onclick="updateStatus(this,'Resolved')">Mark
+                                Resolved</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">🧾</span> Utility Bills</h3>
+                    <div style="margin-bottom:12px"><button class="btn-sm primary" onclick="openModal('addBill')">+
+                            Generate Bill</button></div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tenant</th>
+                                <th>Unit</th>
+                                <th>Water</th>
+                                <th>Electricity</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sarah Akinyi</td>
+                                <td>A-101</td>
+                                <td>KES 1,200</td>
+                                <td>KES 3,500</td>
+                                <td>KES 4,700</td>
+                                <td><span class="status-badge paid"><span class="status-dot"></span>Paid</span></td>
+                            </tr>
+                            <tr>
+                                <td>Michael Ouma</td>
+                                <td>B-204</td>
+                                <td>KES 800</td>
+                                <td>KES 2,100</td>
+                                <td>KES 2,900</td>
+                                <td><span class="status-badge pending"><span class="status-dot"></span>Pending</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Faith Chebet</td>
+                                <td>A-305</td>
+                                <td>KES 1,500</td>
+                                <td>KES 4,200</td>
+                                <td>KES 5,700</td>
+                                <td><span class="status-badge overdue"><span class="status-dot"></span>Overdue</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">🔔</span> Post Announcement</h3>
+                    <div style="margin-bottom:12px"><button class="btn-sm primary"
+                            onclick="openModal('addAnnouncement')">+ New Announcement</button></div>
+                    <div class="announcement-list">
+                        <div class="announcement">
+                            <h4>Garbage Collection Schedule</h4>
+                            <p>Garbage will be collected every Tuesday and Friday at 7AM.</p>
+                            <div class="ann-meta"><span>📅 Feb 11, 2026</span><span>👤 Caretaker</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- ========== TENANT DASHBOARD ========== -->
+    <div class="page" id="page-tenant">
+        <section class="dashboard">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div>
+                        <h2>🏠 Tenant Dashboard</h2>
+                        <p style="color:var(--muted);font-size:.875rem">Welcome back, Sarah Akinyi</p>
+                    </div>
+                    <span class="role-badge">Tenant</span>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-label">Unit</div>
+                        <div class="stat-value" style="font-size:1.25rem">A-101 (2BHK)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Monthly Rent</div>
+                        <div class="stat-value">KES 35,000</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total Due</div>
+                        <div class="stat-value warning">KES 39,700</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Lease Status</div>
+                        <div class="stat-value success">Active</div>
+                    </div>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">👁️</span> Lease Details</h3>
+                    <div
+                        style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+                        <div><span
+                                style="font-size:.75rem;color:var(--muted);font-weight:600;display:block">Property</span><span
+                                style="font-weight:600">Sunset Apartments</span></div>
+                        <div><span style="font-size:.75rem;color:var(--muted);font-weight:600;display:block">Unit
+                                Type</span><span style="font-weight:600">2BHK</span></div>
+                        <div><span style="font-size:.75rem;color:var(--muted);font-weight:600;display:block">Move-in
+                                Date</span><span style="font-weight:600">Jan 15, 2025</span></div>
+                        <div><span style="font-size:.75rem;color:var(--muted);font-weight:600;display:block">Lease
+                                Expires</span><span style="font-weight:600">Jan 14, 2027</span></div>
+                        <div><span
+                                style="font-size:.75rem;color:var(--muted);font-weight:600;display:block">Caretaker</span><span
+                                style="font-weight:600">John Kamau</span></div>
+                        <div><span
+                                style="font-size:.75rem;color:var(--muted);font-weight:600;display:block">Contact</span><span
+                                style="font-weight:600">+254 712 345 678</span></div>
+                    </div>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">💵</span> Bills & Payments</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Period</th>
+                                <th>Rent</th>
+                                <th>Water</th>
+                                <th>Electricity</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Feb 2026</td>
+                                <td>KES 35,000</td>
+                                <td>KES 1,200</td>
+                                <td>KES 3,500</td>
+                                <td>KES 39,700</td>
+                                <td><span class="status-badge pending"><span class="status-dot"></span>Pending</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Jan 2026</td>
+                                <td>KES 35,000</td>
+                                <td>KES 1,100</td>
+                                <td>KES 3,200</td>
+                                <td>KES 39,300</td>
+                                <td><span class="status-badge paid"><span class="status-dot"></span>Paid</span></td>
+                            </tr>
+                            <tr>
+                                <td>Dec 2025</td>
+                                <td>KES 35,000</td>
+                                <td>KES 900</td>
+                                <td>KES 2,800</td>
+                                <td>KES 38,700</td>
+                                <td><span class="status-badge paid"><span class="status-dot"></span>Paid</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">🔧</span> Maintenance Requests</h3>
+                    <div style="margin-bottom:12px"><button class="btn-sm primary" onclick="openModal('addComplaint')">+
+                            Report Issue</button></div>
+                    <div class="complaint-cards">
+                        <div class="complaint-card">
+                            <h4>Leaking Tap</h4>
+                            <p>Kitchen sink tap is leaking continuously.</p>
+                            <div class="cc-footer"><span class="cc-unit">Reported: Feb 10</span><span
+                                    class="status-badge in-progress"><span class="status-dot"></span>In Progress</span>
+                            </div>
+                        </div>
+                        <div class="complaint-card">
+                            <h4>AC Not Cooling</h4>
+                            <p>Living room AC blows warm air only.</p>
+                            <div class="cc-footer"><span class="cc-unit">Reported: Jan 28</span><span
+                                    class="status-badge resolved"><span class="status-dot"></span>Resolved</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">📰</span> Announcements</h3>
+                    <div class="announcement-list">
+                        <div class="announcement">
+                            <h4>Water Supply Interruption</h4>
+                            <p>Water supply will be interrupted on 15th Feb from 8AM to 2PM for maintenance.</p>
+                            <div class="ann-meta"><span>📅 Feb 12, 2026</span><span>👤 Admin</span></div>
+                        </div>
+                        <div class="announcement">
+                            <h4>Garbage Collection Schedule</h4>
+                            <p>Garbage will be collected every Tuesday and Friday at 7AM.</p>
+                            <div class="ann-meta"><span>📅 Feb 11, 2026</span><span>👤 Caretaker</span></div>
+                        </div>
+                        <div class="announcement">
+                            <h4>New Parking Rules</h4>
+                            <p>All vehicles must display parking permits starting March 1st.</p>
+                            <div class="ann-meta"><span>📅 Feb 10, 2026</span><span>👤 Admin</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dash-section">
+                    <h3><span class="section-icon">🚪</span> Move-Out Request</h3>
+                    <div
+                        style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:20px">
+                        <p style="font-size:.875rem;color:var(--muted);margin-bottom:12px">Need to vacate your unit?
+                            Submit a digital move-out request to your house owner.</p>
+                        <button class="btn-sm primary" onclick="openModal('moveOut')">Submit Move-Out Request</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px">
+                <div class="logo-icon">N</div>
+                <span style="font-family:var(--font-heading);font-weight:800;font-size:1.25rem">NyumbaHub</span>
+            </div>
+            <p class="footer-tagline">Elevating Urban Living through Seamless Connectivity.</p>
+            <p class="footer-copy">© 2026 NyumbaHub. All rights reserved.</p>
+        </div>
+    </footer>
+    <!-- ========== MODAL ========== -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <h3 id="modalTitle">Add New</h3>
+            <div id="modalBody"></div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn-primary" onclick="submitModal()">Submit</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/modals.js"></script>
+</body>
+
+</html>
